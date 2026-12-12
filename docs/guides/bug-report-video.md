@@ -68,6 +68,15 @@ last), on a 6-core Intel Mac: the `--yes` call took 2 min 30 s for a 34 s film.
   screenshots and the error.
 - It shows what the trace holds. It does not find the cause of the bug.
 
+### Report a bug that depends on resizing
+
+Record the viewport width before the resize and at the failed action. Capture the page after it
+reflows and verify the actual UI response, such as the label of the action the page recorded.
+Open the original trace beside `script.md` to confirm which screenshot shows that response.
+If you are testing over CDP in a [hosted Chrome session](https://cloudbrowser.tv/virtual-browser),
+save the Playwright trace on the machine running the test and pass that ZIP to `showtime repro`
+locally.
+
 ## The example
 
 [The repro demo](https://github.com/FavioVazquez/showtime-examples/tree/main/examples/_repro) is the fixture test "signs in and greets the user" as a 34 s film, with its
